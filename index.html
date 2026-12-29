@@ -3,467 +3,405 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoPic (@popic.hk)｜IG 開張企劃與廣告審閱頁</title>
+  <title>PoPic · @popic.hk</title>
   <style>
     :root {
       --ink: #0E0F12;
       --paper: #F5F2EA;
-      --paper-2: #EFEAE0;
       --card: #FFFFFF;
       --coral: #F04A2B;
       --cream: #FCE38A;
-      --muted: #5A5C64;
-      --line: rgba(14, 15, 18, 0.11);
-      --shadow: 0 18px 46px rgba(14, 15, 18, 0.08);
+      --muted: #666870;
+      --line: rgba(14, 15, 18, 0.12);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--paper);
       color: var(--ink);
       font-family: "PingFang HK", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Nav */
-    header.nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(245, 242, 234, 0.9);
-      backdrop-filter: blur(12px);
+    /* Sticky Minimal Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(245, 242, 234, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-inner {
-      max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+    .nav {
+      max-width: 1160px; margin: 0 auto; padding: 14px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-    .brand img { height: 28px; width: auto; display: block; }
-    .brand .tag {
-      font-family: "SF Mono", Menlo, monospace; font-size: 12px; font-weight: 700;
-      color: var(--coral); border: 1.5px solid var(--coral);
-      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.05em;
+    .brand { display: flex; align-items: center; text-decoration: none; }
+    .brand img { height: 26px; width: auto; display: block; }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none; color: var(--ink); font-size: 13.5px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; transition: background 160ms ease-out;
     }
-    nav.links { display: flex; gap: 6px; flex-wrap: wrap; }
-    nav.links a {
-      text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 700;
-      padding: 7px 13px; border-radius: 999px; transition: background 0.18s;
-    }
-    nav.links a:hover { background: rgba(14, 15, 18, 0.07); }
+    nav a:hover { background: rgba(14, 15, 18, 0.07); }
 
     /* Hero */
     .hero {
-      max-width: 1200px; margin: 0 auto; padding: 48px 24px 36px;
-      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: end;
-    }
-    .eyebrow {
-      font-family: "SF Mono", Menlo, monospace; font-size: 12px; font-weight: 800;
-      color: var(--coral); letter-spacing: 0.12em; text-transform: uppercase;
+      max-width: 1160px; margin: 0 auto; padding: 56px 24px 40px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--ink);
     }
     .hero h1 {
-      margin-top: 10px; font-size: clamp(32px, 4.4vw, 52px); font-weight: 900;
-      line-height: 1.12; letter-spacing: -0.025em;
+      font-size: clamp(34px, 4.8vw, 56px); font-weight: 900; line-height: 1.06;
+      text-wrap: balance;
     }
     .hero h1 span { color: var(--coral); }
-    .hero p { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 600px; }
-    .hero-stats {
-      background: var(--ink); color: #FFFFFF; border-radius: 20px; padding: 22px 24px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    .hero-sub {
+      margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--muted);
     }
-    .stat strong { display: block; font-size: 24px; font-weight: 900; color: var(--cream); line-height: 1.15; }
-    .stat span { font-size: 12px; color: rgba(255,255,255,0.74); font-weight: 600; }
+    .stats {
+      display: flex; gap: 28px; flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat strong { display: block; font-size: 28px; font-weight: 900; line-height: 1.1; }
+    .stat span { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 
-    /* Section wrapper */
-    main { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
-    section.block { margin-top: 40px; }
-    .block-head {
+    main { max-width: 1160px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* Section */
+    section.sec { padding-top: 52px; }
+    .sec-head {
       display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-      padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin-bottom: 24px; flex-wrap: wrap;
+      margin-bottom: 24px;
     }
-    .block-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.015em; }
-    .block-head .meta {
-      font-family: "SF Mono", Menlo, monospace; font-size: 12px; font-weight: 700; color: var(--muted);
+    .sec-head h2 {
+      font-size: 26px; font-weight: 900; text-wrap: balance;
     }
-
-    /* Post Grid Card */
-    .post-card {
-      background: var(--card); border: 1.5px solid var(--line); border-radius: 24px;
-      padding: 26px; box-shadow: var(--shadow); margin-bottom: 28px;
-      display: grid; grid-template-columns: 420px 1fr; gap: 32px; align-items: start;
-    }
-    .post-card.ad-featured {
-      border: 2px solid var(--ink);
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+    .sec-head span {
+      font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums;
     }
 
-    /* IG Mockup */
-    .ig-frame {
-      background: #FFFFFF; border: 1.5px solid rgba(14,15,18,0.12);
-      border-radius: 18px; overflow: hidden;
+    /* Post Presentation Spread */
+    .spread {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid; grid-template-columns: 410px 1fr; gap: 36px; align-items: start;
+      margin-bottom: 24px;
     }
-    .ig-top {
-      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid rgba(14,15,18,0.08);
-    }
-    .ig-author { display: flex; align-items: center; gap: 10px; }
-    .ig-avatar {
-      width: 30px; height: 30px; border-radius: 50%; background: var(--ink);
-      display: grid; place-items: center; color: #FFFFFF; font-weight: 900; font-size: 13px;
-    }
-    .ig-name { font-size: 13px; font-weight: 800; line-height: 1.2; }
-    .ig-sub { font-size: 11px; color: var(--muted); }
-    .ig-badge {
-      font-family: "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 800;
-      background: var(--ink); color: var(--cream); padding: 3px 9px; border-radius: 999px;
-    }
-    .ig-badge.coral { background: var(--coral); color: #FFFFFF; }
+    .spread.featured { border: 2px solid var(--ink); }
 
-    /* Carousel viewport */
-    .carousel { position: relative; background: #0E0F12; overflow: hidden; }
-    .carousel-track { display: flex; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
-    .carousel-track img {
-      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; flex-shrink: 0; display: block;
+    /* Preview Frame */
+    .frame {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0E0F12;
     }
-    .car-btn {
+    .frame-bar {
+      background: #FFFFFF; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(14, 15, 18, 0.08);
+      font-size: 13px; font-weight: 800;
+    }
+    .frame-bar .who { display: flex; align-items: center; gap: 8px; }
+    .dot-avatar {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--ink);
+      color: #FFFFFF; font-size: 11px; font-weight: 900; display: grid; place-items: center;
+    }
+    .frame-bar .tag {
+      font-size: 11px; font-weight: 800; color: var(--coral);
+    }
+
+    /* Carousel */
+    .carousel { position: relative; overflow: hidden; background: var(--ink); }
+    .track { display: flex; transition: transform 280ms ease-out; }
+    .track img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; flex-shrink: 0; display: block; }
+    .nav-btn {
       position: absolute; top: 50%; transform: translateY(-50%);
-      width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
-      background: rgba(14,15,18,0.72); color: #FFFFFF; font-size: 18px; font-weight: 800;
-      display: grid; place-items: center; backdrop-filter: blur(6px);
-      transition: background 0.15s, transform 0.15s;
+      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(14, 15, 18, 0.72); color: #FFFFFF; font-size: 20px; line-height: 1;
+      display: grid; place-items: center; transition: background 160ms ease-out;
     }
-    .car-btn:hover { background: var(--coral); }
-    .car-btn.prev { left: 10px; }
-    .car-btn.next { right: 10px; }
-    .car-count { display: none; }
-    .car-dots {
-      display: flex; justify-content: center; gap: 6px; padding: 10px 0 4px;
+    .nav-btn:hover { background: var(--coral); }
+    .nav-btn.prev { left: 10px; }
+    .nav-btn.next { right: 10px; }
+    .dots {
+      background: #FFFFFF; display: flex; justify-content: center; gap: 6px; padding: 10px 0;
     }
-    .car-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: rgba(14,15,18,0.2);
-      border: none; padding: 0; cursor: pointer; transition: all 0.18s;
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+      background: rgba(14, 15, 18, 0.18); transition: transform 160ms ease-out, background 160ms ease-out;
     }
-    .car-dot.active { width: 18px; border-radius: 999px; background: var(--coral); }
+    .dot.active { width: 18px; border-radius: 999px; background: var(--coral); }
 
-    /* Reel Video frame */
-    .reel-box { position: relative; background: #0E0F12; }
-    .reel-box video { width: 100%; aspect-ratio: 9 / 16; max-height: 600px; object-fit: cover; display: block; }
+    /* Reel Video */
+    .frame video { width: 100%; aspect-ratio: 9 / 16; max-height: 580px; object-fit: cover; display: block; }
 
-    /* Sponsored CTA bar under Ad mockup */
-    .ig-cta-bar {
-      padding: 10px 14px; background: var(--paper-2);
-      border-top: 1px solid rgba(14,15,18,0.08);
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; font-weight: 800; color: var(--ink);
+    /* Ad CTA footer inside phone preview */
+    .ad-bar {
+      background: var(--paper); border-top: 1px solid rgba(14, 15, 18, 0.08);
+      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 800;
     }
-    .ig-cta-bar span.arrow { color: var(--coral); font-size: 16px; }
-    .ig-meta-row {
-      padding: 10px 14px 14px; font-size: 12px; color: var(--muted);
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .ad-bar b { color: var(--coral); }
 
-    /* Info / Copy Panel */
-    .info { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-    .info-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .pill {
-      font-family: "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 800;
-      padding: 4px 10px; border-radius: 999px; letter-spacing: 0.04em;
-      background: var(--paper-2); color: var(--ink);
+    /* 7-Slide Thumbnails */
+    .thumbs {
+      margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
     }
-    .pill.accent { background: rgba(240,74,43,0.12); color: var(--coral); }
-    .pill.dark { background: var(--ink); color: var(--cream); }
-    .info h3 { font-size: 24px; font-weight: 900; line-height: 1.25; letter-spacing: -0.015em; }
-    .info .summary { font-size: 14.5px; color: var(--muted); }
+    .thumb {
+      border: 1.5px solid transparent; border-radius: 8px; overflow: hidden; padding: 0;
+      background: var(--ink); cursor: pointer; transition: border-color 160ms ease-out, opacity 160ms ease-out;
+      opacity: 0.62;
+    }
+    .thumb:hover { opacity: 1; }
+    .thumb.active { border-color: var(--coral); opacity: 1; }
+    .thumb img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
 
-    /* Copy Box */
-    .copy-box {
-      background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px;
-      padding: 18px 20px; position: relative;
+    /* Right Column */
+    .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .title-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .copy-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
-    }
-    .copy-top .label {
-      font-family: "SF Mono", Menlo, monospace; font-size: 11.5px; font-weight: 800;
-      color: var(--ink); letter-spacing: 0.06em;
-    }
-    .copy-btn {
-      border: 1.5px solid var(--ink); background: var(--ink); color: #FFFFFF;
-      font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 999px;
-      cursor: pointer; transition: all 0.16s;
-    }
-    .copy-btn:hover { background: var(--coral); border-color: var(--coral); }
-    .copy-btn.copied { background: #1B7A43; border-color: #1B7A43; }
-    .copy-text {
-      white-space: pre-wrap; font-size: 14.5px; line-height: 1.72; color: #1E2025;
-      font-family: "PingFang HK", "PingFang TC", "Noto Sans TC", sans-serif;
-    }
+    .title-row h3 { font-size: 24px; font-weight: 900; text-wrap: balance; }
+    .title-row .fmt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 
-    /* Variant Tabs for Ad */
+    /* Tabs */
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
+    .tab {
       border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink);
-      font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 999px;
-      cursor: pointer; transition: all 0.16s;
+      font-size: 13px; font-weight: 800; padding: 8px 16px; border-radius: 999px;
+      cursor: pointer; transition: background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
     }
-    .tab-btn.active {
-      background: var(--ink); color: var(--cream); border-color: var(--ink);
-    }
-    .ad-specs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    }
-    .spec-mini {
-      background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
-    }
-    .spec-mini small {
-      display: block; font-family: "SF Mono", Menlo, monospace; font-size: 11px;
-      font-weight: 700; color: var(--coral); margin-bottom: 4px;
-    }
-    .spec-mini strong { display: block; font-size: 13px; font-weight: 800; color: var(--ink); }
-    .spec-mini span { font-size: 11px; color: var(--muted); }
+    .tab:hover { border-color: var(--ink); }
+    .tab.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 
-    .hypothesis {
-      background: rgba(252, 227, 138, 0.28); border: 1.5px solid rgba(14,15,18,0.1);
-      border-radius: 14px; padding: 14px 16px; font-size: 13px; color: var(--ink);
+    /* Minimal Meta fields row */
+    .fields {
+      display: grid; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 12px;
+      padding: 14px 16px; background: var(--paper); border-radius: 12px;
     }
-    .hypothesis b { color: var(--coral); }
+    .field small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+    .field strong { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.35; display: block; }
 
-    /* Storyboard strip */
-    .storyboard {
-      margin-top: 20px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;
+    /* Copy block */
+    .copy-wrap {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 16px;
     }
-    .sb-item {
-      background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 12px;
-      overflow: hidden; cursor: pointer; transition: transform 0.16s, border-color 0.16s;
-      padding: 0; text-align: left;
+    .copy-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
     }
-    .sb-item:hover { transform: translateY(-2px); border-color: var(--coral); }
-    .sb-item.active { border-color: var(--coral); box-shadow: 0 0 0 2px rgba(240,74,43,0.22); }
-    .sb-item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-    .sb-item div { padding: 6px 8px; font-size: 11px; font-weight: 800; color: var(--ink); }
-    .sb-item span { display: block; font-weight: 600; color: var(--muted); font-size: 10.5px; }
+    .copy-head span { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .btn-copy {
+      border: none; background: var(--ink); color: #FFFFFF;
+      font-size: 12.5px; font-weight: 800; padding: 7px 16px; border-radius: 999px;
+      cursor: pointer; transition: background 160ms ease-out;
+    }
+    .btn-copy:hover { background: var(--coral); }
+    .btn-copy.done { background: #1B7A43; }
+    .copy-body {
+      white-space: pre-wrap; font-size: 15px; line-height: 1.78; color: #1D1F24;
+      text-wrap: pretty;
+    }
 
-    /* Checklist footer */
-    .grid-3 {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    /* Compact Download row */
+    .dl-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding-top: 14px; border-top: 1px solid var(--line);
     }
-    .mini-card {
-      background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 18px; padding: 20px;
+    .dl-bar span { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .dl {
+      text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 800;
+      padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
+      font-variant-numeric: tabular-nums; transition: border-color 160ms ease-out, color 160ms ease-out;
     }
-    .mini-card h4 { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
-    .mini-card ul { padding-left: 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+    .dl:hover { border-color: var(--coral); color: var(--coral); }
+
+    /* Compact 4-Step Schedule */
+    .schedule {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .day {
+      background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .day small {
+      display: block; font-size: 12px; font-weight: 800; color: var(--coral);
+      font-variant-numeric: tabular-nums;
+    }
+    .day strong { display: block; margin-top: 6px; font-size: 18px; font-weight: 900; }
+    .day span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
 
     footer {
-      max-width: 1200px; margin: 0 auto; padding: 26px 24px 48px;
+      max-width: 1160px; margin: 0 auto; padding: 24px 24px 48px;
       border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 13px; font-weight: 600; color: var(--muted);
     }
-    footer a { color: var(--coral); font-weight: 800; text-decoration: none; }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 800; }
+    footer a:hover { color: var(--coral); }
 
-    /* Download links */
-    .dl-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .dl-link {
-      font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: none;
-      border: 1px solid var(--line); background: #FFFFFF; padding: 5px 11px; border-radius: 999px;
+    @media (max-width: 920px) {
+      .spread { grid-template-columns: 1fr; padding: 20px; }
+      .fields { grid-template-columns: 1fr; }
+      .schedule { grid-template-columns: repeat(2, 1fr); }
     }
-    .dl-link:hover { border-color: var(--coral); color: var(--coral); }
-
-    @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; }
-      .post-card { grid-template-columns: 1fr; }
-      .ad-specs { grid-template-columns: 1fr; }
-      .storyboard { grid-template-columns: repeat(4, 1fr); }
-      .grid-3 { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      .schedule { grid-template-columns: 1fr; }
+      .thumbs { grid-template-columns: repeat(4, 1fr); }
+      .hero { padding-top: 36px; }
     }
-    @media (max-width: 560px) {
-      .storyboard { grid-template-columns: repeat(2, 1fr); }
-      .post-card { padding: 18px; }
+    @media (prefers-reduced-motion: reduce) {
+      .track { transition: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#top">
-        <img src="media/logo-dark.png" alt="PoPic" />
-        <span class="tag">IG LAUNCH KIT</span>
-      </a>
-      <nav class="links">
-        <a href="#ad">7 頁廣告 Post</a>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top"><img src="media/logo-dark.png" alt="PoPic" /></a>
+      <nav>
+        <a href="#ad">7 頁廣告</a>
         <a href="#post01">Post 01</a>
         <a href="#post02">Post 02</a>
-        <a href="#post03">Post 03 Reels</a>
+        <a href="#post03">Post 03</a>
         <a href="#post04">Post 04</a>
-        <a href="#guide">發佈清單</a>
+        <a href="#plan">排期</a>
       </nav>
     </div>
   </header>
 
   <section class="hero" id="top">
     <div>
-      <div class="eyebrow">POPIC HONG KONG · @POPIC.HK</div>
-      <h1>玩得開心，<span>影得盡興。</span><br>IG 開張與廣告總覽</h1>
-      <p>集合 4 篇自然開張貼文（含 9:16 拼貼有聲 Reels）與第 5 篇 7 頁 Meta 輪播廣告。所有文案均按 PoPic 品牌語氣以香港書面語撰寫並完成去 AI 味修訂，可直接一鍵複製上載。</p>
+      <h1>PoPic <span>IG 開張方案</span></h1>
+      <p class="hero-sub">@popic.hk · 4 篇貼文 ＋ 1 組 7 頁輪播廣告</p>
     </div>
-    <div class="hero-stats">
-      <div class="stat"><strong>4 + 1</strong><span>開張 Post ＋ 7 頁廣告</span></div>
-      <div class="stat"><strong>8 折</strong><span>活動前 2 個月早鳥優惠</span></div>
-      <div class="stat"><strong>3 小時起</strong><span>免 Wi-Fi 離線運作</span></div>
-      <div class="stat"><strong>10 天</strong><span>全套客製設計確認期</span></div>
+    <div class="stats">
+      <div class="stat"><strong>8 折</strong><span>2 個月前早鳥</span></div>
+      <div class="stat"><strong>3 小時起</strong><span>最短租用</span></div>
+      <div class="stat"><strong>免 Wi-Fi</strong><span>離線運作</span></div>
+      <div class="stat"><strong>10 天</strong><span>客製確認期</span></div>
     </div>
   </section>
 
   <main>
-    <!-- ================= AD POST (POST 05) ================= -->
-    <section class="block" id="ad">
-      <div class="block-head">
-        <h2>第 5 篇｜7 頁 Meta Carousel 廣告 Post（Click-to-DM / 查詢專用）</h2>
-        <div class="meta">1080×1350 × 7 SLIDES · META ADS A/B/C COPY</div>
+    <!-- 7-Slide Ad -->
+    <section class="sec" id="ad">
+      <div class="sec-head">
+        <h2>7 頁輪播廣告</h2>
+        <span>Meta 廣告 · 導流 IG 私訊</span>
       </div>
 
-      <article class="post-card ad-featured">
+      <article class="spread featured">
         <div>
-          <div class="ig-frame">
-            <div class="ig-top">
-              <div class="ig-author">
-                <div class="ig-avatar">P</div>
-                <div>
-                  <div class="ig-name">popic.hk</div>
-                  <div class="ig-sub">贊助廣告 · 香港</div>
-                </div>
+          <div class="frame">
+            <div class="frame-bar">
+              <div class="who"><span class="dot-avatar">P</span><span>popic.hk</span></div>
+              <span class="tag">贊助</span>
+            </div>
+            <div class="carousel" data-id="ad">
+              <div class="track">
+                <img src="media/ad01.png" alt="廣告第 1 頁" />
+                <img src="media/ad02.png" alt="廣告第 2 頁" />
+                <img src="media/ad03.png" alt="廣告第 3 頁" />
+                <img src="media/ad04.png" alt="廣告第 4 頁" />
+                <img src="media/ad05.png" alt="廣告第 5 頁" />
+                <img src="media/ad06.png" alt="廣告第 6 頁" />
+                <img src="media/ad07.png" alt="廣告第 7 頁" />
               </div>
-              <span class="ig-badge coral">SPONSORED AD</span>
+              <button class="nav-btn prev" aria-label="上一頁">‹</button>
+              <button class="nav-btn next" aria-label="下一頁">›</button>
             </div>
-            <div class="carousel" data-carousel="ad">
-              <div class="carousel-track">
-                <img src="media/ad01.png" alt="Ad Slide 1 封面鉤子" />
-                <img src="media/ad02.png" alt="Ad Slide 2 未開席已經有得玩" />
-                <img src="media/ad03.png" alt="Ad Slide 3 質感濾鏡與 AI 特效" />
-                <img src="media/ad04.png" alt="Ad Slide 4 一機雙輸出與雙面閃卡" />
-                <img src="media/ad05.png" alt="Ad Slide 5 W Hong Kong 實景案例" />
-                <img src="media/ad06.png" alt="Ad Slide 6 租借方案與 FAQ" />
-                <img src="media/ad07.png" alt="Ad Slide 7 早鳥 8 折 CTA" />
-              </div>
-              <span class="car-count">1 / 7</span>
-              <button class="car-btn prev" aria-label="上一頁">‹</button>
-              <button class="car-btn next" aria-label="下一頁">›</button>
-            </div>
-            <div class="car-dots" data-dots="ad"></div>
-            <div class="ig-cta-bar">
-              <span id="ad-cta-preview">立即發送訊息查詢檔期</span>
-              <span class="arrow">›</span>
-            </div>
-            <div class="ig-meta-row">
-              <span>♡ 讚好 · 留言 · 分享</span>
-              <span>@popic.hk</span>
+            <div class="dots" data-dots="ad"></div>
+            <div class="ad-bar">
+              <span id="ad-cta-bar">發送訊息查詢檔期</span>
+              <b>›</b>
             </div>
           </div>
-          <div class="storyboard" id="ad-storyboard"></div>
+          <div class="thumbs" id="ad-thumbs"></div>
         </div>
 
-        <div class="info">
-          <div class="info-header">
-            <span class="pill dark">META CAROUSEL AD</span>
-            <span class="pill accent">A/B/C 三組角度測試</span>
-            <span class="pill">接 SleekFlow Flow 1</span>
+        <div class="col">
+          <div class="title-row">
+            <h3>今年活動，只差一部 PoPic。</h3>
+            <span class="fmt">1080×1350 · 7 頁</span>
           </div>
-          <h3>今年活動，只差一部 PoPic。</h3>
-          <p class="summary">對準香港 Event Agency、品牌市場部與企業派對籌委。前 125 字元內直接拋出具體畫面或早鳥條件，避免 AI 套話。下方可切換 3 組不同切入角度並一鍵複製。</p>
 
           <div class="tabs" id="ad-tabs">
-            <button class="tab-btn active" data-angle="a">版本 A｜開席冷場痛點（推薦首測）</button>
-            <button class="tab-btn" data-angle="b">版本 B｜雙輸出收藏閃卡</button>
-            <button class="tab-btn" data-angle="c">版本 C｜酒店級穩定執行</button>
+            <button class="tab active" data-k="a">版本 A · 迎賓冷場</button>
+            <button class="tab" data-k="b">版本 B · 雙輸出閃卡</button>
+            <button class="tab" data-k="c">版本 C · 酒店實戰</button>
           </div>
 
-          <div class="ad-specs">
-            <div class="spec-mini">
-              <small>HEADLINE（建議 ≤ 40 字）</small>
-              <strong id="ad-headline"></strong>
-              <span id="ad-headline-count"></span>
-            </div>
-            <div class="spec-mini">
-              <small>DESCRIPTION（建議 ≤ 30 字）</small>
-              <strong id="ad-desc"></strong>
-              <span id="ad-desc-count"></span>
-            </div>
-            <div class="spec-mini">
-              <small>AD CTA BUTTON</small>
-              <strong id="ad-button"></strong>
-              <span>配合 SleekFlow 自動接單</span>
-            </div>
+          <div class="fields">
+            <div class="field"><small>標題</small><strong id="ad-headline"></strong></div>
+            <div class="field"><small>描述</small><strong id="ad-desc"></strong></div>
+            <div class="field"><small>按鈕</small><strong id="ad-btn"></strong></div>
           </div>
 
-          <div class="copy-box">
-            <div class="copy-top">
-              <span class="label" id="ad-copy-label">PRIMARY TEXT · 版本 A</span>
-              <button class="copy-btn" data-copy="ad-primary">複製廣告文案</button>
+          <div class="copy-wrap">
+            <div class="copy-head">
+              <span>廣告文案</span>
+              <button class="btn-copy" data-target="ad-copy">複製文案</button>
             </div>
-            <div class="copy-text" id="ad-primary"></div>
+            <div class="copy-body" id="ad-copy"></div>
           </div>
 
-          <div class="hypothesis" id="ad-hypothesis"></div>
-
-          <div class="dl-row">
-            <a class="dl-link" href="media/ad01.png" download>Slide 1</a>
-            <a class="dl-link" href="media/ad02.png" download>Slide 2</a>
-            <a class="dl-link" href="media/ad03.png" download>Slide 3</a>
-            <a class="dl-link" href="media/ad04.png" download>Slide 4</a>
-            <a class="dl-link" href="media/ad05.png" download>Slide 5</a>
-            <a class="dl-link" href="media/ad06.png" download>Slide 6</a>
-            <a class="dl-link" href="media/ad07.png" download>Slide 7</a>
+          <div class="dl-bar">
+            <span>下載</span>
+            <a class="dl" href="media/ad01.png" download>01</a>
+            <a class="dl" href="media/ad02.png" download>02</a>
+            <a class="dl" href="media/ad03.png" download>03</a>
+            <a class="dl" href="media/ad04.png" download>04</a>
+            <a class="dl" href="media/ad05.png" download>05</a>
+            <a class="dl" href="media/ad06.png" download>06</a>
+            <a class="dl" href="media/ad07.png" download>07</a>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- ================= ORGANIC POSTS 01 - 04 ================= -->
-    <section class="block" id="organic">
-      <div class="block-head">
-        <h2>IG 頭 4 個開張 Post（自然貼文定稿）</h2>
-        <div class="meta">ORGANIC LAUNCH GRID · 香港書面語 × PLAYFUL</div>
+    <!-- Organic Posts -->
+    <section class="sec" id="posts">
+      <div class="sec-head">
+        <h2>開張 4 篇貼文</h2>
+        <span>IG 主頁</span>
       </div>
 
-      <!-- POST 01 -->
-      <article class="post-card" id="post01">
-        <div class="ig-frame">
-          <div class="ig-top">
-            <div class="ig-author">
-              <div class="ig-avatar">P</div>
-              <div>
-                <div class="ig-name">popic.hk</div>
-                <div class="ig-sub">Hong Kong</div>
-              </div>
-            </div>
-            <span class="ig-badge">POST 01</span>
+      <!-- Post 01 -->
+      <article class="spread" id="post01">
+        <div class="frame">
+          <div class="frame-bar">
+            <div class="who"><span class="dot-avatar">P</span><span>popic.hk</span></div>
+            <span class="tag">01</span>
           </div>
-          <div class="carousel" data-carousel="p1">
-            <div class="carousel-track">
-              <img src="media/post01_01.png" alt="Post 01 Slide 1" />
-              <img src="media/post01_02.png" alt="Post 01 Slide 2" />
-              <img src="media/post01_03.png" alt="Post 01 Slide 3" />
+          <div class="carousel" data-id="p1">
+            <div class="track">
+              <img src="media/post01_01.png" alt="Post 01 第 1 頁" />
+              <img src="media/post01_02.png" alt="Post 01 第 2 頁" />
+              <img src="media/post01_03.png" alt="Post 01 第 3 頁" />
             </div>
-            <span class="car-count">1 / 3</span>
-            <button class="car-btn prev" aria-label="上一頁">‹</button>
-            <button class="car-btn next" aria-label="下一頁">›</button>
+            <button class="nav-btn prev" aria-label="上一頁">‹</button>
+            <button class="nav-btn next" aria-label="下一頁">›</button>
           </div>
-          <div class="car-dots" data-dots="p1"></div>
+          <div class="dots" data-dots="p1"></div>
         </div>
 
-        <div class="info">
-          <div class="info-header">
-            <span class="pill dark">CAROUSEL · 3 頁</span>
-            <span class="pill accent">品牌態度宣言</span>
+        <div class="col">
+          <div class="title-row">
+            <h3>Post 01 · 品牌宣言</h3>
+            <span class="fmt">3 頁輪播</span>
           </div>
-          <h3>rule #1：玩得開心，影得盡興。</h3>
-          <p class="summary">開帳第一擊定調品牌風格，帶出「一機雙輸出」與全新「HONG KONG · 852」雙面閃卡正背面，最後以暖棉紙聯絡卡引導查詢。</p>
-          <div class="copy-box">
-            <div class="copy-top">
-              <span class="label">IG CAPTION · 香港書面語</span>
-              <button class="copy-btn" data-copy="cap-p1">複製 Caption</button>
+          <div class="copy-wrap">
+            <div class="copy-head">
+              <span>Caption</span>
+              <button class="btn-copy" data-target="c1">複製 Caption</button>
             </div>
-            <div class="copy-text" id="cap-p1">派對的頭號守則很簡單：經過自拍亭，千萬別空手離開。
+            <div class="copy-body" id="c1">派對的頭號守則很簡單：經過自拍亭，千萬別空手離開。
 
 PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面閃卡，配合多款 AI 特效與質感濾鏡，拍完除了即時帶走實物，掃一下 QR Code 就能把電子檔存進手機。相片留住當下的表情，正面人像配背面專屬設計的硬身閃卡，則剛好收藏在銀包裡。
 
@@ -471,52 +409,44 @@ PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面�
 
 #PoPicHK #WhatsPopWePic #HKPhotoBooth #雙面閃卡 #人生四格 #香港自拍亭 #香港活動 #活動租借</div>
           </div>
-          <div class="dl-row">
-            <a class="dl-link" href="media/post01_01.png" download>post01_01.png</a>
-            <a class="dl-link" href="media/post01_02.png" download>post01_02.png</a>
-            <a class="dl-link" href="media/post01_03.png" download>post01_03.png</a>
+          <div class="dl-bar">
+            <span>下載</span>
+            <a class="dl" href="media/post01_01.png" download>01</a>
+            <a class="dl" href="media/post01_02.png" download>02</a>
+            <a class="dl" href="media/post01_03.png" download>03</a>
           </div>
         </div>
       </article>
 
-      <!-- POST 02 -->
-      <article class="post-card" id="post02">
-        <div class="ig-frame">
-          <div class="ig-top">
-            <div class="ig-author">
-              <div class="ig-avatar">P</div>
-              <div>
-                <div class="ig-name">popic.hk</div>
-                <div class="ig-sub">W Hong Kong</div>
-              </div>
-            </div>
-            <span class="ig-badge">POST 02</span>
+      <!-- Post 02 -->
+      <article class="spread" id="post02">
+        <div class="frame">
+          <div class="frame-bar">
+            <div class="who"><span class="dot-avatar">P</span><span>popic.hk</span></div>
+            <span class="tag">02</span>
           </div>
-          <div class="carousel" data-carousel="p2">
-            <div class="carousel-track">
-              <img src="media/post02_01.png" alt="Post 02 Slide 1" />
-              <img src="media/post02_02.png" alt="Post 02 Slide 2" />
+          <div class="carousel" data-id="p2">
+            <div class="track">
+              <img src="media/post02_01.png" alt="Post 02 第 1 頁" />
+              <img src="media/post02_02.png" alt="Post 02 第 2 頁" />
             </div>
-            <span class="car-count">1 / 2</span>
-            <button class="car-btn prev" aria-label="上一頁">‹</button>
-            <button class="car-btn next" aria-label="下一頁">›</button>
+            <button class="nav-btn prev" aria-label="上一頁">‹</button>
+            <button class="nav-btn next" aria-label="下一頁">›</button>
           </div>
-          <div class="car-dots" data-dots="p2"></div>
+          <div class="dots" data-dots="p2"></div>
         </div>
 
-        <div class="info">
-          <div class="info-header">
-            <span class="pill dark">CAROUSEL · 2 頁</span>
-            <span class="pill accent">B2B 酒店實績</span>
+        <div class="col">
+          <div class="title-row">
+            <h3>Post 02 · W Hong Kong 案例</h3>
+            <span class="fmt">2 頁輪播</span>
           </div>
-          <h3>PoPic × W Hong Kong 全套視覺客製</h3>
-          <p class="summary">封面直用真實 W Hong Kong 大堂夕陽實景，第二頁展示機艙內部柔光燈與觸控畫面，建立五星級場地信任感。</p>
-          <div class="copy-box">
-            <div class="copy-top">
-              <span class="label">IG CAPTION · 香港書面語</span>
-              <button class="copy-btn" data-copy="cap-p2">複製 Caption</button>
+          <div class="copy-wrap">
+            <div class="copy-head">
+              <span>Caption</span>
+              <button class="btn-copy" data-target="c2">複製 Caption</button>
             </div>
-            <div class="copy-text" id="cap-p2">當自拍亭走進五星級酒店大堂，外觀絕不能顯得格格不入。
+            <div class="copy-body" id="c2">當自拍亭走進五星級酒店大堂，外觀絕不能顯得格格不入。
 
 在 W Hong Kong 的節日企劃裡，我們替 PoPic 換上整套訂製新裝：從跟足大堂主視覺的全機包裝、迎合活動主題的觸控畫面，到一機雙輸出的專屬相框與雙面閃卡，每個細節都貼近酒店本身的格調。現場核心拍攝及列印免 Wi-Fi 離線運作，即使人流再多，賓客也能順暢打卡。
 
@@ -524,45 +454,35 @@ PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面�
 
 #PoPicHK #WHongKong #品牌快閃 #香港活動 #酒店活動 #EventAgencyHK #PhotoBoothRentalHK</div>
           </div>
-          <div class="dl-row">
-            <a class="dl-link" href="media/post02_01.png" download>post02_01.png</a>
-            <a class="dl-link" href="media/post02_02.png" download>post02_02.png</a>
+          <div class="dl-bar">
+            <span>下載</span>
+            <a class="dl" href="media/post02_01.png" download>01</a>
+            <a class="dl" href="media/post02_02.png" download>02</a>
           </div>
         </div>
       </article>
 
-      <!-- POST 03 REELS -->
-      <article class="post-card" id="post03">
-        <div class="ig-frame">
-          <div class="ig-top">
-            <div class="ig-author">
-              <div class="ig-avatar">P</div>
-              <div>
-                <div class="ig-name">popic.hk</div>
-                <div class="ig-sub">IG Reels · 9:16 有聲</div>
-              </div>
-            </div>
-            <span class="ig-badge coral">REEL 9.6s</span>
+      <!-- Post 03 -->
+      <article class="spread" id="post03">
+        <div class="frame">
+          <div class="frame-bar">
+            <div class="who"><span class="dot-avatar">P</span><span>popic.hk</span></div>
+            <span class="tag">03 · REEL</span>
           </div>
-          <div class="reel-box">
-            <video src="media/PoPic_Post03_Reel.mp4" poster="media/post03_reel_03.jpg" controls playsinline preload="metadata"></video>
-          </div>
+          <video src="media/PoPic_Post03_Reel.mp4" poster="media/post03_reel_03.jpg" controls playsinline preload="metadata"></video>
         </div>
 
-        <div class="info">
-          <div class="info-header">
-            <span class="pill dark">REELS · 720×1280 · 30fps</span>
-            <span class="pill accent">Collage Style 拼貼風</span>
-            <span class="pill">16 軌對拍 SFX</span>
+        <div class="col">
+          <div class="title-row">
+            <h3>Post 03 · 一拍即出，兩份驚喜</h3>
+            <span class="fmt">9:16 Reels · 9.6 秒</span>
           </div>
-          <h3>一拍即出，兩份驚喜！</h3>
-          <p class="summary">35mm 絲絨暗紅牆＋黑鉻取相槽正中跌出筆直紅白格仔 4 格相條，再彈跳飛向左側；香港 852 雙面閃卡接力由正中跌出彈向右側，搭配郵票、復古相機、撕紙與和紙膠帶定格微晃，收尾 CTA 已上移至 IG Reels 安全區。</p>
-          <div class="copy-box">
-            <div class="copy-top">
-              <span class="label">REELS CAPTION · 香港書面語</span>
-              <button class="copy-btn" data-copy="cap-p3">複製 Caption</button>
+          <div class="copy-wrap">
+            <div class="copy-head">
+              <span>Caption</span>
+              <button class="btn-copy" data-target="c3">複製 Caption</button>
             </div>
-            <div class="copy-text" id="cap-p3">倒數三聲，取相口正中會先跌出一條防水四格相，緊接著再滑出一張硬身雙面閃卡。
+            <div class="copy-body" id="c3">倒數三聲，取相口正中會先跌出一條防水四格相，緊接著再滑出一張硬身雙面閃卡。
 
 玩得開心，影得盡興。PoPic 一部主機同時支援多格相紙與雙面客製閃卡，並內置多款 AI 特效及 Leica、復古 CCD、黑白等質感濾鏡，拍完掃碼即可下載電子版。現場無需依賴 Wi-Fi，核心拍攝與雙重列印全離線運作，3 小時起租。
 
@@ -570,45 +490,38 @@ PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面�
 
 #PoPicHK #WhatsPopWePic #HKPhotoBooth #雙面閃卡 #人生四格 #香港自拍亭 #香港活動 #活動租借</div>
           </div>
-          <div class="dl-row">
-            <a class="dl-link" href="media/PoPic_Post03_Reel.mp4" download>下載 PoPic_Post03_Reel.mp4</a>
+          <div class="dl-bar">
+            <span>下載</span>
+            <a class="dl" href="media/PoPic_Post03_Reel.mp4" download>MP4 影片</a>
           </div>
         </div>
       </article>
 
-      <!-- POST 04 -->
-      <article class="post-card" id="post04">
-        <div class="ig-frame">
-          <div class="ig-top">
-            <div class="ig-author">
-              <div class="ig-avatar">P</div>
-              <div>
-                <div class="ig-name">popic.hk</div>
-                <div class="ig-sub">Hong Kong</div>
-              </div>
-            </div>
-            <span class="ig-badge">POST 04</span>
+      <!-- Post 04 -->
+      <article class="spread" id="post04">
+        <div class="frame">
+          <div class="frame-bar">
+            <div class="who"><span class="dot-avatar">P</span><span>popic.hk</span></div>
+            <span class="tag">04 · 置頂</span>
           </div>
-          <div class="carousel" data-carousel="p4">
-            <div class="carousel-track">
+          <div class="carousel">
+            <div class="track">
               <img src="media/post04_01.png" alt="Post 04 活動租借 4 件必看的事" />
             </div>
           </div>
         </div>
 
-        <div class="info">
-          <div class="info-header">
-            <span class="pill dark">SINGLE POST · 置頂推薦</span>
-            <span class="pill accent">活動規格一圖看清</span>
+        <div class="col">
+          <div class="title-row">
+            <h3>Post 04 · 租借 4 件必看的事</h3>
+            <span class="fmt">單圖 · 建議置頂</span>
           </div>
-          <h3>活動租借 4 件必看的事</h3>
-          <p class="summary">適合置頂於 IG 主頁，讓第一次瀏覽 @popic.hk 的 Event Planner 與品牌方一秒睇清租借條件與早鳥優惠。</p>
-          <div class="copy-box">
-            <div class="copy-top">
-              <span class="label">IG CAPTION · 香港書面語</span>
-              <button class="copy-btn" data-copy="cap-p4">複製 Caption</button>
+          <div class="copy-wrap">
+            <div class="copy-head">
+              <span>Caption</span>
+              <button class="btn-copy" data-target="c4">複製 Caption</button>
             </div>
-            <div class="copy-text" id="cap-p4">籌備活動最怕兩件事：賓客冷場，以及機器在排長龍的時候突然罷工。
+            <div class="copy-body" id="c4">籌備活動最怕兩件事：賓客冷場，以及機器在排長龍的時候突然罷工。
 
 交給 PoPic，這兩個煩惱都可以放心。賓客拍完經典防水四格相，同一個取相口還會送出一張硬身雙面閃卡，大小放進銀包剛剛好，活動結束後也不會被隨手遺忘。
 
@@ -618,64 +531,57 @@ PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面�
 
 #PoPicHK #WhatsPopWePic #香港活動 #企業派對 #品牌快閃 #AnnualDinnerHK #EventAgencyHK #PhotoBoothRentalHK</div>
           </div>
-          <div class="dl-row">
-            <a class="dl-link" href="media/post04_01.png" download>post04_01.png</a>
+          <div class="dl-bar">
+            <span>下載</span>
+            <a class="dl" href="media/post04_01.png" download>PNG 原圖</a>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- ================= LAUNCH CHECKLIST ================= -->
-    <section class="block" id="guide">
-      <div class="block-head">
-        <h2>上線與投放建議清單</h2>
-        <div class="meta">READY TO PUBLISH · META ADS × SLEEKFLOW</div>
+    <!-- Schedule -->
+    <section class="sec" id="plan">
+      <div class="sec-head">
+        <h2>建議發佈排期</h2>
+        <span>廣告並跑版本 A vs B</span>
       </div>
-      <div class="grid-3">
-        <div class="mini-card">
-          <h4>1. 自然發佈順序</h4>
-          <ul>
-            <li><b>Day 1</b>：Post 01（品牌態度宣言，建立首屏調性）</li>
-            <li><b>Day 2</b>：Post 02（W Hong Kong 真實案例，建立信任）</li>
-            <li><b>Day 3</b>：Post 03 Reels（9.6s 動態吸觸及與分享）</li>
-            <li><b>Day 4</b>：Post 04（規格懶人圖，建議 <b>置頂 Pin</b>）</li>
-          </ul>
+      <div class="schedule">
+        <div class="day">
+          <small>DAY 1</small>
+          <strong>Post 01</strong>
+          <span>品牌宣言 · 3 頁</span>
         </div>
-        <div class="mini-card">
-          <h4>2. Meta 廣告投放設定</h4>
-          <ul>
-            <li>目標揀選：<b>參與互動 → Instagram Direct 訊息</b>（享 7 天訊息回覆視窗）</li>
-            <li>受眾方向：香港 25–45 歲（Marketing、Event Planning、HR、品牌創辦人）</li>
-            <li>創意測試：先並跑 <b>版本 A vs 版本 B</b>（固定同一組 7 頁圖，比較每次查詢成本）</li>
-          </ul>
+        <div class="day">
+          <small>DAY 2</small>
+          <strong>Post 02</strong>
+          <span>W Hong Kong 案例</span>
         </div>
-        <div class="mini-card">
-          <h4>3. 統一用語檢查（已全數通過）</h4>
-          <ul>
-            <li>已全面使用「<b>全機身包裝</b>」（統一品牌用語）</li>
-            <li>已全面使用「<b>硬身雙面閃卡</b>」（無殘留材質簡稱）</li>
-            <li>主 CTA 鎖定 <b>IG DM / WhatsApp / popic.io</b>，突出「活動前 2 個月預訂享 8 折」</li>
-          </ul>
+        <div class="day">
+          <small>DAY 3</small>
+          <strong>Post 03</strong>
+          <span>9:16 拼貼 Reels</span>
+        </div>
+        <div class="day">
+          <small>DAY 4</small>
+          <strong>Post 04 ＋ 廣告</strong>
+          <span>置頂規格圖 · 開跑</span>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>PoPic Hong Kong · 玩得開心，影得盡興。 / What's Pop, We Pic.</span>
-    <span>官網：<a href="https://popic.io" target="_blank" rel="noopener">popic.io</a> · IG：<a href="https://instagram.com/popic.hk" target="_blank" rel="noopener">@popic.hk</a></span>
+    <span>PoPic · 玩得開心，影得盡興。</span>
+    <span><a href="https://popic.io" target="_blank" rel="noopener">popic.io</a> · <a href="https://instagram.com/popic.hk" target="_blank" rel="noopener">@popic.hk</a></span>
   </footer>
 
   <script>
-    // Ad copy variants (crafted with ad-creative + copywriting + humanizer-zh-tw; zero AI tells, HK written Chinese, playful)
-    const AD_VARIANTS = {
+    const ADS = {
       a: {
-        label: 'PRIMARY TEXT · 版本 A（開席冷場痛點 · 推薦首測）',
         headline: '活動還未開席，已經大排長龍',
         desc: '2 個月前預訂即享 8 折',
-        button: '發送訊息查詢檔期',
-        hypothesis: '<b>測試假設（可證偽）：</b>對比版本 B，版本 A 預計在企業派對與 Event Agency 受眾中取得較低的<b>每次 DM 查詢成本（CPR）</b>，因開首兩句直接點中迎賓冷場的具體場景。',
-        primary: `賓客一入場，只顧著滑手機等開席？不如放一部 PoPic 在迎賓區，讓大家自然排隊笑成一片。
+        btn: '發送訊息查詢檔期',
+        body: `賓客一入場，只顧著滑手機等開席？不如放一部 PoPic 在迎賓區，讓大家自然排隊笑成一片。
 
 一部主機同時輸出防水四格相紙和硬身雙面閃卡，拍完掃一下 QR Code 就能把電子檔存進手機。相片留住現場表情，大小剛好的硬身閃卡則能直接收進銀包，活動結束後也不會被隨手丟棄。
 
@@ -684,24 +590,20 @@ PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面�
 活動前 2 個月確認預訂享 8 折早鳥優惠。歡迎點擊下方按鈕發訊息給 @popic.hk、透過 Bio 連結 WhatsApp 查詢檔期，或到 popic.io 瀏覽完整方案。`
       },
       b: {
-        label: 'PRIMARY TEXT · 版本 B（一機雙輸出收藏閃卡）',
         headline: '拍一次，帶走相紙加硬身閃卡',
         desc: '免 Wi-Fi 離線・3 小時起',
-        button: '即時查詢檔期報價',
-        hypothesis: '<b>測試假設（可證偽）：</b>對比版本 A，版本 B 預計在品牌 Pop-up 與零售／美妝市場部受眾中取得更高的<b>輪播點擊率（CTR）與右滑完看率</b>，以具體實物差異作為主要鉤子。',
-        primary: `普通的活動相片拍完容易摺皺，轉頭就被遺忘在抽屜角落。如果賓客拍一次，能同時帶走防水四格相和一張硬身雙面閃卡呢？
+        btn: '即時查詢檔期報價',
+        body: `普通的活動相片拍完容易摺皺，轉頭就被遺忘在抽屜角落。如果賓客拍一次，能同時帶走防水四格相和一張硬身雙面閃卡呢？
 
 PoPic 把這份儀式感放進同一部主機：正面印上賓客當下的鬼馬笑容，背面可以換上你的品牌圖騰、QR Code 或 VIP 換領碼，大小放進銀包剛剛好。現場內置破格 AI 特效及 Leica、復古 CCD、黑白等質感濾鏡，配三面棚拍柔光燈，每個人一拍都像雜誌封面。
 
 核心拍攝與雙重列印全離線運作，3 小時起租，客製設計於活動前 10 個工作天確認。活動前 2 個月確認預訂享 8 折早鳥優惠，按下方發訊息查詢檔期，或到 popic.io 查看更多實例。`
       },
       c: {
-        label: 'PRIMARY TEXT · 版本 C（五星級酒店實戰安心感）',
         headline: '五星級酒店也放心選用的自拍亭',
         desc: '全機客製・10 天確認設計',
-        button: '預約你的活動檔期',
-        hypothesis: '<b>測試假設（可證偽）：</b>對比版本 A，版本 C 預計提高<b>有效 B2B 查詢比例（帶具體活動日期與酒店／商場場地資訊）</b>，因開篇直接以 W Hong Kong 實景與離線穩定性降低決策疑慮。',
-        primary: `籌備大型活動，最怕裝置跟場地格調不合，或者現場收訊弱突然停擺。
+        btn: '預約你的活動檔期',
+        body: `籌備大型活動，最怕裝置跟場地格調不合，或者現場收訊弱突然停擺。
 
 在 W Hong Kong 的節日企劃裡，我們替 PoPic 換上從機身到介面的整套訂製新裝，自然融入五星級酒店大堂佈置。機身採用散裝模組設計，窄門與標準客梯都能順利進場；核心拍攝與相紙閃卡雙重列印全離線運作，即使在宴會廳或商場人流高峰，賓客照樣順暢打卡。
 
@@ -709,95 +611,69 @@ PoPic 把這份儀式感放進同一部主機：正面印上賓客當下的鬼�
       }
     };
 
-    const SB_LABELS = [
-      ['01', '痛點鉤子'],
-      ['02', '破冰現場'],
-      ['03', 'AI 與濾鏡'],
-      ['04', '雙重紀念'],
-      ['05', 'W HK 實景'],
-      ['06', '方案 FAQ'],
-      ['07', '早鳥 8 折']
-    ];
-
-    // Initialize Carousels
-    const carousels = {};
-    document.querySelectorAll('.carousel[data-carousel]').forEach((el) => {
-      const id = el.dataset.carousel;
-      const track = el.querySelector('.carousel-track');
-      const imgs = track.querySelectorAll('img');
-      const total = imgs.length;
+    const go = {};
+    document.querySelectorAll('.carousel[data-id]').forEach((el) => {
+      const id = el.dataset.id;
+      const track = el.querySelector('.track');
+      const total = track.querySelectorAll('img').length;
       if (total <= 1) return;
-      const counter = el.querySelector('.car-count');
-      const dotsWrap = document.querySelector(`.car-dots[data-dots="${id}"]`);
-      let idx = 0;
+      const dots = document.querySelector(`.dots[data-dots="${id}"]`);
+      let i = 0;
 
-      const update = (next) => {
-        idx = (next + total) % total;
-        track.style.transform = `translateX(-${idx * 100}%)`;
-        if (counter) counter.textContent = `${idx + 1} / ${total}`;
-        if (dotsWrap) {
-          dotsWrap.querySelectorAll('.car-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-        }
+      const set = (next) => {
+        i = (next + total) % total;
+        track.style.transform = `translateX(-${i * 100}%)`;
+        dots?.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('active', k === i));
         if (id === 'ad') {
-          document.querySelectorAll('#ad-storyboard .sb-item').forEach((b, i) => b.classList.toggle('active', i === idx));
+          document.querySelectorAll('#ad-thumbs .thumb').forEach((t, k) => t.classList.toggle('active', k === i));
         }
       };
 
-      for (let i = 0; i < total; i++) {
-        const dot = document.createElement('button');
-        dot.className = 'car-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `第 ${i + 1} 頁`);
-        dot.addEventListener('click', () => update(i));
-        dotsWrap?.appendChild(dot);
+      for (let k = 0; k < total; k++) {
+        const d = document.createElement('button');
+        d.className = 'dot' + (k === 0 ? ' active' : '');
+        d.setAttribute('aria-label', `第 ${k + 1} 頁`);
+        d.addEventListener('click', () => set(k));
+        dots?.appendChild(d);
       }
-
-      el.querySelector('.prev')?.addEventListener('click', () => update(idx - 1));
-      el.querySelector('.next')?.addEventListener('click', () => update(idx + 1));
-      carousels[id] = update;
+      el.querySelector('.prev').addEventListener('click', () => set(i - 1));
+      el.querySelector('.next').addEventListener('click', () => set(i + 1));
+      go[id] = set;
     });
 
-    // Build Ad Storyboard thumbnails
-    const sb = document.getElementById('ad-storyboard');
-    SB_LABELS.forEach(([num, title], i) => {
+    const thumbs = document.getElementById('ad-thumbs');
+    for (let k = 1; k <= 7; k++) {
       const btn = document.createElement('button');
-      btn.className = 'sb-item' + (i === 0 ? ' active' : '');
-      btn.innerHTML = `<img src="media/ad0${i + 1}.png" alt="Slide ${num}" /><div>${num}<span>${title}</span></div>`;
-      btn.addEventListener('click', () => carousels.ad?.(i));
-      sb.appendChild(btn);
-    });
+      btn.className = 'thumb' + (k === 1 ? ' active' : '');
+      btn.setAttribute('aria-label', `查看第 ${k} 頁`);
+      btn.innerHTML = `<img src="media/ad0${k}.png" alt="第 ${k} 頁縮圖" />`;
+      btn.addEventListener('click', () => go.ad?.(k - 1));
+      thumbs.appendChild(btn);
+    }
 
-    // Initialize Ad copy variant switcher
-    const renderAdVariant = (key) => {
-      const v = AD_VARIANTS[key];
-      document.getElementById('ad-copy-label').textContent = v.label;
+    const renderAd = (k) => {
+      const v = ADS[k];
       document.getElementById('ad-headline').textContent = v.headline;
-      document.getElementById('ad-headline-count').textContent = `${v.headline.length} 字元（建議 ≤ 40）`;
       document.getElementById('ad-desc').textContent = v.desc;
-      document.getElementById('ad-desc-count').textContent = `${v.desc.length} 字元（建議 ≤ 30）`;
-      document.getElementById('ad-button').textContent = v.button;
-      document.getElementById('ad-cta-preview').textContent = v.button;
-      document.getElementById('ad-primary').textContent = v.primary;
-      document.getElementById('ad-hypothesis').innerHTML = v.hypothesis;
+      document.getElementById('ad-btn').textContent = v.btn;
+      document.getElementById('ad-cta-bar').textContent = v.btn;
+      document.getElementById('ad-copy').textContent = v.body;
     };
-    renderAdVariant('a');
-    document.querySelectorAll('#ad-tabs .tab-btn').forEach((btn) => {
+    renderAd('a');
+    document.querySelectorAll('#ad-tabs .tab').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#ad-tabs .tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('#ad-tabs .tab').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        renderAdVariant(btn.dataset.angle);
+        renderAd(btn.dataset.k);
       });
     });
 
-    // One-click Copy buttons
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
+    document.querySelectorAll('.btn-copy').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const text = document.getElementById(btn.dataset.copy).innerText.trim();
-        const orig = btn.textContent;
+        const text = document.getElementById(btn.dataset.target).innerText.trim();
+        const label = btn.textContent;
         try {
           await navigator.clipboard.writeText(text);
-          btn.textContent = '已複製 ✓';
-          btn.classList.add('copied');
-          setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
         } catch {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -805,10 +681,10 @@ PoPic 把這份儀式感放進同一部主機：正面印上賓客當下的鬼�
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          btn.textContent = '已複製 ✓';
-          btn.classList.add('copied');
-          setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
         }
+        btn.textContent = '已複製';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1600);
       });
     });
   </script>
