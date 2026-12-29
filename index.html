@@ -69,7 +69,7 @@
     main { max-width: 1160px; margin: 0 auto; padding: 0 24px 80px; }
 
     /* Section */
-    section.sec { padding-top: 52px; }
+    section.sec { padding-top: 52px; scroll-margin-top: 58px; }
     .sec-head {
       display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
       margin-bottom: 24px;
@@ -168,15 +168,7 @@
     .title-row h3 { font-size: 24px; font-weight: 900; text-wrap: balance; }
     .title-row .fmt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab {
-      border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink);
-      font-size: 13px; font-weight: 800; padding: 8px 16px; border-radius: 999px;
-      cursor: pointer; transition: background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
-    }
-    .tab:hover { border-color: var(--ink); }
-    .tab.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    /* Unused tab styles removed cleanly */
 
     /* Minimal Meta fields row */
     .fields {
@@ -327,14 +319,8 @@
 
         <div class="col">
           <div class="title-row">
-            <h3>今年活動，只差一部 PoPic。</h3>
-            <span class="fmt">1080×1350 · 7 頁</span>
-          </div>
-
-          <div class="tabs" id="ad-tabs">
-            <button class="tab active" data-k="a">版本 A · 迎賓冷場</button>
-            <button class="tab" data-k="b">版本 B · 雙輸出閃卡</button>
-            <button class="tab" data-k="c">版本 C · 酒店實戰</button>
+            <h3>賓客未入席，已經搶著變身。</h3>
+            <span class="fmt">1080×1350 · 7 頁 · 版本 A</span>
           </div>
 
           <div class="fields">
@@ -345,7 +331,7 @@
 
           <div class="copy-wrap">
             <div class="copy-head">
-              <span>廣告文案</span>
+              <span>廣告文案（版本 A）</span>
               <button class="btn-copy" data-target="ad-copy">複製文案</button>
             </div>
             <div class="copy-body" id="ad-copy"></div>
@@ -543,7 +529,7 @@ PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面�
     <section class="sec" id="plan">
       <div class="sec-head">
         <h2>建議發佈排期</h2>
-        <span>廣告並跑版本 A vs B</span>
+        <span>鎖定主廣告版本 A</span>
       </div>
       <div class="schedule">
         <div class="day">
@@ -576,39 +562,19 @@ PoPic 正式登場。一部主機同時搞定防水四格相紙和硬身雙面�
   </footer>
 
   <script>
-    const ADS = {
-      a: {
-        headline: '活動還未開席，已經大排長龍',
-        desc: '2 個月前預訂即享 8 折',
-        btn: '發送訊息查詢檔期',
-        body: `賓客一入場，只顧著滑手機等開席？不如放一部 PoPic 在迎賓區，讓大家自然排隊笑成一片。
+    const AD_VERSION_A = {
+      headline: '賓客未入席，已經搶著變身',
+      desc: '2 個月前確認預訂享 8 折',
+      btn: '發送訊息查詢檔期',
+      body: `賓客一入場只顧著滑手機等開席？放一部 PoPic 在迎賓區，大家排隊等拍也能先笑成一片。
 
-一部主機同時輸出防水四格相紙和硬身雙面閃卡，拍完掃一下 QR Code 就能把電子檔存進手機。相片留住現場表情，大小剛好的硬身閃卡則能直接收進銀包，活動結束後也不會被隨手丟棄。
+內置多款破格 AI 特效，一按切換 3D 盲盒公仔、維港 City Pop 動畫、港產電影霓虹風與 Y2K 魚眼派對大片，另配 Leica、復古 CCD、Fuji 和黑白質感濾鏡。拍完掃一下 QR Code，電子原圖直接存進手機。
+
+同一部主機還會送出防水四格相紙和硬身雙面閃卡。正面留住賓客鬼馬笑容，背面可印品牌圖騰、QR Code 或 VIP 換領優惠碼，大小剛好放進銀包，活動結束後也不會被隨手丟棄。
 
 基本租用 3 小時起，核心拍攝與雙重列印免 Wi-Fi 離線運作，散裝分件輕鬆直入窄門與標準客梯；需要全機包裝、專屬觸控畫面及客製相框閃卡，活動前 10 個工作天確認設計即可。
 
-活動前 2 個月確認預訂享 8 折早鳥優惠。歡迎點擊下方按鈕發訊息給 @popic.hk、透過 Bio 連結 WhatsApp 查詢檔期，或到 popic.io 瀏覽完整方案。`
-      },
-      b: {
-        headline: '拍一次，帶走相紙加硬身閃卡',
-        desc: '免 Wi-Fi 離線・3 小時起',
-        btn: '即時查詢檔期報價',
-        body: `普通的活動相片拍完容易摺皺，轉頭就被遺忘在抽屜角落。如果賓客拍一次，能同時帶走防水四格相和一張硬身雙面閃卡呢？
-
-PoPic 把這份儀式感放進同一部主機：正面印上賓客當下的鬼馬笑容，背面可以換上你的品牌圖騰、QR Code 或 VIP 換領碼，大小放進銀包剛剛好。現場內置破格 AI 特效及 Leica、復古 CCD、黑白等質感濾鏡，配三面棚拍柔光燈，每個人一拍都像雜誌封面。
-
-核心拍攝與雙重列印全離線運作，3 小時起租，客製設計於活動前 10 個工作天確認。活動前 2 個月確認預訂享 8 折早鳥優惠，按下方發訊息查詢檔期，或到 popic.io 查看更多實例。`
-      },
-      c: {
-        headline: '五星級酒店也放心選用的自拍亭',
-        desc: '全機客製・10 天確認設計',
-        btn: '預約你的活動檔期',
-        body: `籌備大型活動，最怕裝置跟場地格調不合，或者現場收訊弱突然停擺。
-
-在 W Hong Kong 的節日企劃裡，我們替 PoPic 換上從機身到介面的整套訂製新裝，自然融入五星級酒店大堂佈置。機身採用散裝模組設計，窄門與標準客梯都能順利進場；核心拍攝與相紙閃卡雙重列印全離線運作，即使在宴會廳或商場人流高峰，賓客照樣順暢打卡。
-
-基本租用 3 小時起，全套客製設計於活動前 10 個工作天確認即可。活動前 2 個月確認預訂即享 8 折早鳥優惠。歡迎發訊息給 @popic.hk、按 Bio 連結 WhatsApp 查詢檔期，或先到 popic.io 睇齊方案。`
-      }
+活動前 2 個月確認預訂享 8 折早鳥優惠。點擊下方按鈕發訊息給 @popic.hk、透過 Bio 連結 WhatsApp 查詢檔期，或到 popic.io 瀏覽完整方案。`
     };
 
     const go = {};
@@ -651,22 +617,11 @@ PoPic 把這份儀式感放進同一部主機：正面印上賓客當下的鬼�
       thumbs.appendChild(btn);
     }
 
-    const renderAd = (k) => {
-      const v = ADS[k];
-      document.getElementById('ad-headline').textContent = v.headline;
-      document.getElementById('ad-desc').textContent = v.desc;
-      document.getElementById('ad-btn').textContent = v.btn;
-      document.getElementById('ad-cta-bar').textContent = v.btn;
-      document.getElementById('ad-copy').textContent = v.body;
-    };
-    renderAd('a');
-    document.querySelectorAll('#ad-tabs .tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#ad-tabs .tab').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderAd(btn.dataset.k);
-      });
-    });
+    document.getElementById('ad-headline').textContent = AD_VERSION_A.headline;
+    document.getElementById('ad-desc').textContent = AD_VERSION_A.desc;
+    document.getElementById('ad-btn').textContent = AD_VERSION_A.btn;
+    document.getElementById('ad-cta-bar').textContent = AD_VERSION_A.btn;
+    document.getElementById('ad-copy').textContent = AD_VERSION_A.body;
 
     document.querySelectorAll('.btn-copy').forEach((btn) => {
       btn.addEventListener('click', async () => {
